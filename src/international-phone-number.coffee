@@ -79,7 +79,7 @@ angular.module("internationalPhoneNumber", []).directive 'internationalPhoneNumb
         ctrl.$setValidity '', validity
       else
         value = ''
-        delete ctrl.$error['international-phone-number']
+        ctrl.$setValidity 'international-phone-number', true
       value
 
     element.on 'blur keyup change', (event) ->
