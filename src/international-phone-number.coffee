@@ -2,7 +2,7 @@
 # https://github.com/mareczek/international-phone-number
 
 "use strict"
-angular.module("internationalPhoneNumber", []).directive 'internationalPhoneNumber', ($timeout) ->
+angular.module("internationalPhoneNumber", []).directive 'internationalPhoneNumber', ['$timeout', ($timeout) ->
 
   restrict:   'A'
   require: '^ngModel'
@@ -75,13 +75,25 @@ angular.module("internationalPhoneNumber", []).directive 'internationalPhoneNumb
 
     ctrl.$parsers.push (value) ->
       return value if !value
+      # In nationalMode use the value returned by getNumber.
+      if options.nationalMode
+        try
+          intlNumber = element.intlTelInput('getNumber')
+          # getNumber returns an object if you give it an invalid number.
+          # This can happen if you click before debounce updates. Obscure bug.
+          if intlNumber and typeof(intlNumber) == 'string'
+            value = intlNumber
+        catch err
+          console.error('Invalid international phone number', err)
       value.replace(/[^\d]/g, '')
 
     ctrl.$validators.internationalPhoneNumber = (value) ->
+      required = attrs['required'] or attrs['ngRequired'] == true
       if !value
-        return value
+        if required then return false
+        return ''
       else
-        return element.intlTelInput("isValidNumber")
+        return element.intlTelInput('isValidNumber')
 
 
     element.on 'blur keyup change', (event) ->
@@ -90,3 +102,5 @@ angular.module("internationalPhoneNumber", []).directive 'internationalPhoneNumb
     element.on '$destroy', () ->
       element.intlTelInput('destroy');
       element.off 'blur keyup change'
+
+]
