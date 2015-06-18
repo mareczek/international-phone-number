@@ -29,7 +29,7 @@ angular.module("internationalPhoneNumber", []).directive 'internationalPhoneNumb
       nationalMode:       false
       numberType:         ''
       onlyCountries:      undefined
-      preferredCountries: ['us', 'gb']
+      preferredCountries: ['de', 'nl', 'fr', 'es', 'ch']
       responsiveDropdown: false
       utilsScript:        ""
 
