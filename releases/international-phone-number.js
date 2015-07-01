@@ -10,7 +10,11 @@
           defaultCountry: '@'
         },
         link: function(scope, element, attrs, ctrl) {
-          var handleWhatsSupposedToBeAnArray, options, read, watchOnce;
+          var handleWhatsSupposedToBeAnArray, options, read;
+          element.intlTelInput(options);
+          if (!(attrs.skipUtilScriptDownload !== void 0 || options.utilsScript)) {
+            element.intlTelInput('loadUtils', '/bower_components/intl-tel-input/lib/libphonenumber/build/utils.js');
+          }
           read = function() {
             return ctrl.$setViewValue(element.val());
           };
@@ -48,26 +52,11 @@
               return options[key] = option;
             }
           });
-          watchOnce = scope.$watch('ngModel', function(newValue) {
-            return scope.$$postDigest(function() {
-              options.defaultCountry = scope.defaultCountry;
-              if (newValue !== null && newValue !== void 0 && newValue !== '') {
-                element.val(newValue);
-              }
-              element.intlTelInput(options);
-              if (!(attrs.skipUtilScriptDownload !== void 0 || options.utilsScript)) {
-                element.intlTelInput('loadUtils', '/bower_components/intl-tel-input/lib/libphonenumber/build/utils.js');
-              }
-              return watchOnce();
-            });
-          });
           ctrl.$formatters.push(function(value) {
             if (!value) {
               return value;
             } else {
-              $timeout(function() {
-                return element.intlTelInput('setNumber', value);
-              }, 0);
+              element.intlTelInput('setNumber', value);
               return element.val();
             }
           });

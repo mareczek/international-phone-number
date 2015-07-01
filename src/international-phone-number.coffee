@@ -13,6 +13,11 @@ angular.module("internationalPhoneNumber", []).directive 'internationalPhoneNumb
 
   link: (scope, element, attrs, ctrl) ->
 
+    element.intlTelInput(options)
+
+    unless attrs.skipUtilScriptDownload != undefined || options.utilsScript
+      element.intlTelInput('loadUtils', '/bower_components/intl-tel-input/lib/libphonenumber/build/utils.js')
+
     read = () ->
       ctrl.$setViewValue element.val()
 
@@ -45,32 +50,11 @@ angular.module("internationalPhoneNumber", []).directive 'internationalPhoneNumb
       else
         options[key] = option
 
-    # Wait for ngModel to be set
-    watchOnce = scope.$watch('ngModel', (newValue) ->
-      # Wait to see if other scope variables were set at the same time
-      scope.$$postDigest ->
-        options.defaultCountry = scope.defaultCountry
-
-        if newValue != null and newValue != undefined and newValue != ''
-          element.val newValue
-
-        element.intlTelInput(options)
-
-        unless attrs.skipUtilScriptDownload != undefined || options.utilsScript
-          element.intlTelInput('loadUtils', '/bower_components/intl-tel-input/lib/libphonenumber/build/utils.js')
-
-        watchOnce()
-
-    )
-
-
     ctrl.$formatters.push (value) ->
       if !value
         return value
       else
-        $timeout () ->
-          element.intlTelInput 'setNumber', value
-        , 0
+        element.intlTelInput 'setNumber', value
         return element.val()
 
     ctrl.$parsers.push (value) ->
