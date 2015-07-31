@@ -20,6 +20,7 @@
             }
           }
           read = function() {
+            scope.ngModel = element.val();
             return ctrl.$setViewValue(element.val());
           };
           handleWhatsSupposedToBeAnArray = function(value) {

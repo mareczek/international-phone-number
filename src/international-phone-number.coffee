@@ -22,6 +22,7 @@ angular.module("internationalPhoneNumber", []).directive 'internationalPhoneNumb
 
 
     read = () ->
+      scope.ngModel = element.val()
       ctrl.$setViewValue element.val()
 
     handleWhatsSupposedToBeAnArray = (value) ->
