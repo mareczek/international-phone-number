@@ -32,18 +32,34 @@ angular.module("internationalPhoneNumber", [])
       if element.val() != ''
         $timeout () ->
           element.intlTelInput 'setNumber', element.val()
-          ctrl.$setViewValue element.val()
+          if hasNotEnteredNumber element.val()
+            ctrl.$setViewValue ''
+          else
+            ctrl.$setViewValue element.val()
         , 0
 
 
     read = () ->
-      ctrl.$setViewValue element.val()
+      if hasNotEnteredNumber element.val()
+        ctrl.$setViewValue ''
+      else 
+        ctrl.$setViewValue element.val()
 
     handleWhatsSupposedToBeAnArray = (value) ->
       if value instanceof Array
         value
       else
         value.toString().replace(/[ ]/g, '').split(',')
+
+    isValidNumber = (value) ->      
+      if hasNotEnteredNumber value
+        return true
+
+      element.intlTelInput("isValidNumber")
+
+    hasNotEnteredNumber = (value) ->
+      selectedCountry = element.intlTelInput('getSelectedCountryData')
+      !value || (selectedCountry && "+#{selectedCountry.dialCode} " == value)
 
     options = angular.copy(ipnConfig)
 
@@ -90,17 +106,24 @@ angular.module("internationalPhoneNumber", [])
 
     ctrl.$parsers.push (value) ->
       if !value
+        ctrl.$setValidity('internationalPhoneNumber', true)
         return value
+      
+      if ctrl.$validators
+        value.replace(/[^\d]/g, '')
+      else if isValidNumber value
+        ctrl.$setValidity('internationalPhoneNumber', true)
+        if hasNotEnteredNumber value
+          ''
+        else
+          value.replace(/[^\d]/g, '')
 
-      value.replace(/[^\d]/g, '')
+      else
+        ctrl.$setValidity('internationalPhoneNumber', false)
+        return undefined;
 
-    ctrl.$validators.internationalPhoneNumber = (value) ->
-      selectedCountry = element.intlTelInput('getSelectedCountryData')
-
-      if !value || (selectedCountry && selectedCountry.dialCode == value)
-        return true
-
-      element.intlTelInput("isValidNumber")
+    if ctrl.$validators
+      ctrl.$validators.internationalPhoneNumber = isValidNumber
 
     element.on 'blur keyup change', (event) ->
       scope.$apply read
