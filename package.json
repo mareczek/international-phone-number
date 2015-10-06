@@ -1,7 +1,7 @@
 {
   "name": "international-phone-number",
   "version": "0.0.11",
-  "description": "AngularJS directive for intl-tel-input jQuery plugin",
+  "description": "AngularJS directive for intl-tel-input jQuery plugin; fork of https://github.com/mareczek/international-phone-number.git",
   "keywords": [
     "international",
     "i18n",
@@ -17,10 +17,13 @@
     "angularjs"
   ],
   "license": "MIT",
-  "author": "Marek Pietrucha (http://enginearch.com)",
+  "author": "Interactive Intelligence",
+  "contributors": [
+    "Mike McAuley <mike.mcauley@inin.com>"
+  ]
   "repository": {
     "type": "git",
-    "url": "https://github.com/mareczek/international-phone-number.git"
+    "url": "https://github.com/MyPureCloud/international-phone-number.git"
   },
   "devDependencies": {
     "grunt": "^0.4.5",
