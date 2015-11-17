@@ -15,6 +15,8 @@ intl-tel-input is installed as a dependency. Make sure `intTelInput.js` is loade
 
 You can optionally include `bower_components/intl-tel-input/lib/libphonenumber/build/utils.js`.
 
+Finally, include `bower_components/international-phone-number/releases/international-phone-number.js` to your project.
+
 DEMO
 --
 Provided by skfd: http://plnkr.co/edit/DYyfGj?p=preview
