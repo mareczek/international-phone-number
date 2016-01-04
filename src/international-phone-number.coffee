@@ -111,6 +111,10 @@ angular.module("internationalPhoneNumber", [])
     element.on 'blur keyup change', (event) ->
       scope.$apply read
 
+    scope.$on '$destroy', () ->
+      element.hide()
+      element.parent().remove()
+
     element.on '$destroy', () ->
       element.intlTelInput('destroy');
       element.off 'blur keyup change'
