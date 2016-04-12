@@ -3,8 +3,6 @@ international-phone-number
 
 AngularJS directive implementing [intl-tel-input](https://github.com/Bluefieldscom/intl-tel-input) jQuery plugin.
 
-This fork updates the directive to include the country prefix when updating the model value.
-
 Installation
 --
 Install via Bower:
