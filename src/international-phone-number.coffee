@@ -5,18 +5,19 @@
 angular.module("internationalPhoneNumber", [])
 
 .constant 'ipnConfig', {
-    allowExtensions:    false
-    autoFormat:         true
-    autoHideDialCode:   true
-    autoPlaceholder:    true
-    customPlaceholder:  null
-    defaultCountry:     ""
-    geoIpLookup:        null
-    nationalMode:       true
-    numberType:         "MOBILE"
-    onlyCountries:      undefined
-    preferredCountries: ['us', 'gb']
-    utilsScript:        ""
+    allowExtensions:        false
+    autoFormat:             true
+    autoHideDialCode:       true
+    autoPlaceholder:        true
+    customPlaceholder:      null
+    defaultCountry:         ""
+    geoIpLookup:            null
+    nationalMode:           true
+    numberType:             "MOBILE"
+    onlyCountries:          undefined
+    preferredCountries:     ['us', 'gb']
+    skipUtilScriptDownload: false
+    utilsScript:            ""
   }
 
 .directive 'internationalPhoneNumber', ['$timeout', 'ipnConfig', ($timeout, ipnConfig) ->
@@ -25,6 +26,7 @@ angular.module("internationalPhoneNumber", [])
   require: '^ngModel'
   scope:
     ngModel: '='
+    country: '='
 
   link: (scope, element, attrs, ctrl) ->
 
@@ -69,17 +71,21 @@ angular.module("internationalPhoneNumber", [])
           if newValue[0] != '+'
             newValue = '+' + newValue
 
-          element.val newValue
+          ctrl.$modelValue = newValue
 
         element.intlTelInput(options)
 
-        unless attrs.skipUtilScriptDownload != undefined || options.utilsScript
+        unless options.skipUtilScriptDownload || attrs.skipUtilScriptDownload != undefined || options.utilsScript
           element.intlTelInput('loadUtils', '/bower_components/intl-tel-input/lib/libphonenumber/build/utils.js')
 
         watchOnce()
 
     )
 
+    scope.$watch('country', (newValue) ->
+        if newValue != null && newValue != undefined && newValue != ''
+            element.intlTelInput("selectCountry", newValue)
+    )
 
     ctrl.$formatters.push (value) ->
       if !value

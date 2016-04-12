@@ -1,7 +1,7 @@
 international-phone-number
 ==========================
 
-AngularJS directive implementing intl-tel-input (https://github.com/Bluefieldscom/intl-tel-input) jQuery plugin.
+AngularJS directive implementing [intl-tel-input](https://github.com/Bluefieldscom/intl-tel-input) jQuery plugin.
 
 This fork updates the directive to include the country prefix when updating the model value.
 
@@ -10,18 +10,18 @@ Installation
 Install via Bower:
 `bower install international-phone-number --save`
 
-Add module dependcy to application:
+Add module dependency to application:
 `internationalPhoneNumber`
 
 intl-tel-input is installed as a dependency. Make sure `intTelInput.js` is loaded first and add `flags.png` and `intlTelInput.css` to your project.
 
 You can optionally include `bower_components/intl-tel-input/lib/libphonenumber/build/utils.js`.
 
-DEMO
+DEMOS
 --
-Provided by skfd: http://plnkr.co/edit/DYyfGj?p=preview
+[Plunkr](http://plnkr.co/edit/DYyfGj?p=preview)
 
-Available from souce project at http://jackocnr.com/intl-tel-input.html
+[int-tel-input jQuery plugin demo](http://jackocnr.com/intl-tel-input.html)
 
 
 Default options
@@ -30,18 +30,19 @@ Same as in source project (https://github.com/Bluefieldscom/intl-tel-input)
 
 Sneak preview:
 ```coffeescript
-    allowExtensions:    false
-    autoFormat:         true
-    autoHideDialCode:   true
-    autoPlaceholder:    true
-    customPlaceholder:  null
-    defaultCountry:     ""
-    geoIpLookup:        null
-    nationalMode:       true
-    numberType:         "MOBILE"
-    onlyCountries:      undefined
-    preferredCountries: ['us', 'gb']
-    utilsScript:        ""
+    allowExtensions:        false
+    autoFormat:             true
+    autoHideDialCode:       true
+    autoPlaceholder:        true
+    customPlaceholder:      null
+    defaultCountry:         ""
+    geoIpLookup:            null
+    nationalMode:           true
+    numberType:             "MOBILE"
+    onlyCountries:          undefined
+    preferredCountries:     ['us', 'gb']
+    skipUtilScriptDownload: false
+    utilsScript:            ""
 ```
 
 Global configuration (in angulars config phase)
@@ -65,6 +66,11 @@ NgModel is required
 <input type="text" international-phone-number ng-model="phone">
 ```
 
+with bound country. Useful when you have external contries control:
+```html
+<input type="text" international-phone-number only-countries ng-model="phone" country="country">
+```
+
 with preferred countries:
 ```html
 <input type="text" international-phone-number preferred-countries="pl, de" ng-model="phone">
@@ -75,7 +81,7 @@ with default country:
 <input type="text" international-phone-number default-country="pl" ng-model="phone">
 ```
 
-with only countries:
+with countries only:
 ```html
 <input type="text" international-phone-number only-countries ng-model="phone">
 ```
@@ -87,7 +93,7 @@ Feel free to mix options together:
 
 Options
 ---
-By default the directive lazy loads utils.js. If you want to load this yourself, use the `skip-util-script-download` attribute.
+By default the directive lazy loads utils.js. If you want to load this yourself, use the `skip-util-script-download` attribute or set the ipnConfig.skipUtilScriptDownload to true.
 
 
 License

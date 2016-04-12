@@ -12,6 +12,7 @@
     numberType: "MOBILE",
     onlyCountries: void 0,
     preferredCountries: ['us', 'gb'],
+    skipUtilScriptDownload: false,
     utilsScript: ""
   }).directive('internationalPhoneNumber', [
     '$timeout', 'ipnConfig', function($timeout, ipnConfig) {
@@ -19,7 +20,8 @@
         restrict: 'A',
         require: '^ngModel',
         scope: {
-          ngModel: '='
+          ngModel: '=',
+          country: '='
         },
         link: function(scope, element, attrs, ctrl) {
           var handleWhatsSupposedToBeAnArray, options, read, watchOnce;
@@ -64,14 +66,19 @@
                 if (newValue[0] !== '+') {
                   newValue = '+' + newValue;
                 }
-                element.val(newValue);
+                ctrl.$modelValue = newValue;
               }
               element.intlTelInput(options);
-              if (!(attrs.skipUtilScriptDownload !== void 0 || options.utilsScript)) {
+              if (!(options.skipUtilScriptDownload || attrs.skipUtilScriptDownload !== void 0 || options.utilsScript)) {
                 element.intlTelInput('loadUtils', '/bower_components/intl-tel-input/lib/libphonenumber/build/utils.js');
               }
               return watchOnce();
             });
+          });
+          scope.$watch('country', function(newValue) {
+            if (newValue !== null && newValue !== void 0 && newValue !== '') {
+              return element.intlTelInput("selectCountry", newValue);
+            }
           });
           ctrl.$formatters.push(function(value) {
             if (!value) {
