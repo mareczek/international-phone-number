@@ -1,10 +1,8 @@
 {
   "name": "international-phone-number",
   "main": "releases/international-phone-number.js",
-  "description": "AngularJS directive for intl-tel-input jQuery plugin; fork of https://github.com/mareczek/international-phone-number.git",
-  "authors": [
-    "Mike McAuley <mike.mcauley@inin.com>"
-  ],
+  "description": "AngularJS directive for intl-tel-input jQuery plugin",
+  "author": "Marek Pietrucha (http://enginearch.com)",
   "license": "MIT",
   "dependencies": {
     "angular": ">1.3.0",
