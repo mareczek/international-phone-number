@@ -72,6 +72,7 @@ angular.module("internationalPhoneNumber", [])
             newValue = '+' + newValue
 
           ctrl.$modelValue = newValue
+          element.val newValue
 
         element.intlTelInput(options)
 
@@ -98,7 +99,9 @@ angular.module("internationalPhoneNumber", [])
       if !value
         return value
 
-      value.replace(/[^\d]/g, '')
+      selectedCountryData = element.intlTelInput 'getSelectedCountryData'
+      dialCode = selectedCountryData?.dialCode
+      return '+' + dialCode + ' ' + value.replace(/[^\d]/g, '')
 
     ctrl.$validators.internationalPhoneNumber = (value) ->
       selectedCountry = element.intlTelInput('getSelectedCountryData')
