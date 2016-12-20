@@ -2,6 +2,7 @@
   "name": "international-phone-number",
   "version": "0.0.11",
   "description": "AngularJS directive for intl-tel-input jQuery plugin",
+  "main":"./releases/international-phone-number.js",
   "keywords": [
     "international",
     "i18n",
