@@ -90,15 +90,18 @@ angular.module("internationalPhoneNumber", [])
     ctrl.$formatters.push (value) ->
       if !value
         return value
-
-      element.intlTelInput 'setNumber', value
-      element.val()
+      else
+        $timeout () ->
+          element.intlTelInput 'setNumber', value
+          return element.val()
+        , 0
+        return
 
     ctrl.$parsers.push (value) ->
       if !value
         return value
 
-      value.replace(/[^\d]/g, '')
+      element.intlTelInput 'getNumber'
 
     ctrl.$validators.internationalPhoneNumber = (value) ->
       selectedCountry = element.intlTelInput('getSelectedCountryData')

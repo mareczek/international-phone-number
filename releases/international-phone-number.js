@@ -83,15 +83,18 @@
           ctrl.$formatters.push(function(value) {
             if (!value) {
               return value;
+            } else {
+              $timeout(function() {
+                element.intlTelInput('setNumber', value);
+                return element.val();
+              }, 0);
             }
-            element.intlTelInput('setNumber', value);
-            return element.val();
           });
           ctrl.$parsers.push(function(value) {
             if (!value) {
               return value;
             }
-            return value.replace(/[^\d]/g, '');
+            return element.intlTelInput('getNumber');
           });
           ctrl.$validators.internationalPhoneNumber = function(value) {
             var selectedCountry;
